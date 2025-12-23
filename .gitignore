@@ -1,0 +1,12 @@
+# Node.js
+node_modules/
+.env
+
+# macOS
+.DS_Store
+
+# npm logs
+npm-debug.log*
+
+# Gemini CLI temporary directories
+.gemini/tmp/
