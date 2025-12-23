@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Talks 2025</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        header {
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        h1 {
+            color: #0056b3;
+            margin: 0;
+        }
+        h2 {
+            color: #333;
+        }
+        .search-container {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        #search-box {
+            padding: 12px;
+            width: 50%;
+            max-width: 400px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        .schedule {
+            list-style: none;
+            padding: 0;
+        }
+        .schedule-item {
+            display: flex;
+            border-bottom: 1px solid #eee;
+            padding: 20px 0;
+        }
+        .schedule-item:last-child {
+            border-bottom: none;
+        }
+        .time {
+            flex: 0 0 120px;
+            font-weight: bold;
+            color: #0056b3;
+            font-size: 1.1em;
+        }
+        .details {
+            flex: 1;
+        }
+        .title {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+        }
+        .speakers {
+            font-style: italic;
+            color: #555;
+            margin-bottom: 10px;
+        }
+        .description {
+            margin-bottom: 10px;
+        }
+        .categories {
+            margin-top: 10px;
+        }
+        .category {
+            display: inline-block;
+            background-color: #e0eafc;
+            color: #0056b3;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 0.9em;
+            margin-right: 5px;
+        }
+        .break {
+            font-style: italic;
+            color: #777;
+        }
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Tech Talks 2025</h1>
+            <p>A one-day conference for the curious minds.</p>
+        </header>
+
+        <div class="search-container">
+            <input type="text" id="search-box" placeholder="Search by category (e.g., AI, Web)...">
+        </div>
+
+        <ul class="schedule" id="schedule-list">
+            <!-- Schedule will be dynamically generated here -->
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const talks = [
+                {
+                    title: "The Quantum Leap in Machine Learning",
+                    speakers: ["Dr. Evelyn Reed"],
+                    categories: ["AI", "Machine Learning", "Quantum Computing"],
+                    duration: 60,
+                    description: "An exploration of how quantum computing is set to revolutionize machine learning algorithms and data processing."
+                },
+                {
+                    title: "Building Scalable APIs with Modern Go",
+                    speakers: ["Ben Carter", "Lila Zhang"],
+                    categories: ["Backend", "Go", "API"],
+                    duration: 60,
+                    description: "A practical guide to designing and implementing high-performance, scalable APIs using the Go programming language."
+                },
+                {
+                    title: "Frontend Next: A Look into Future Web Frameworks",
+                    speakers: ["Maria Garcia"],
+                    categories: ["Frontend", "Web", "JavaScript"],
+                    duration: 60,
+                    description: "Discover the next generation of web frameworks that promise faster rendering, better developer experience, and more."
+                },
+                {
+                    title: "The Ethics of AI: Navigating the New Frontier",
+                    speakers: ["Samuel Jones"],
+                    categories: ["AI", "Ethics"],
+                    duration: 60,
+                    description: "A critical discussion on the ethical implications of artificial intelligence and our responsibility as technologists."
+                },
+                {
+                    title: "Cybersecurity in a Decentralized World",
+                    speakers: ["Aisha Khan", "David Kim"],
+                    categories: ["Security", "Blockchain", "Web3"],
+                    duration: 60,
+                    description: "Learn about the new security challenges and opportunities presented by the shift towards decentralized applications."
+                },
+                {
+                    title: "Mastering Data Visualization for Impact",
+                    speakers: ["Tom O'Malley"],
+                    categories: ["Data Science", "UX", "Web"],
+                    duration: 60,
+                    description: "Techniques and tools for creating compelling data visualizations that tell a story and drive decisions."
+                }
+            ];
+
+            const scheduleList = document.getElementById('schedule-list');
+            const searchBox = document.getElementById('search-box');
+
+            function formatTime(date) {
+                return date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            }
+
+            function generateSchedule(filteredTalks) {
+                scheduleList.innerHTML = '';
+                let currentTime = new Date();
+                currentTime.setHours(10, 0, 0, 0); // Event starts at 10:00 AM
+
+                const allTalks = filteredTalks || talks;
+                let talksRendered = 0;
+
+                allTalks.forEach((talk, index) => {
+                    // Add lunch break after the 3rd talk
+                    if (index === 3 && talksRendered > 0) {
+                        const lunchStartTime = new Date(currentTime.getTime());
+                        const lunchEndTime = new Date(lunchStartTime.getTime() + 60 * 60 * 1000);
+                        
+                        const li = document.createElement('li');
+                        li.className = 'schedule-item';
+                        li.innerHTML = `
+                            <div class="time">${formatTime(lunchStartTime)} - ${formatTime(lunchEndTime)}</div>
+                            <div class="details"><div class="break">Lunch Break</div></div>
+                        `;
+                        scheduleList.appendChild(li);
+                        currentTime = lunchEndTime;
+                    }
+
+                    const startTime = new Date(currentTime.getTime());
+                    const endTime = new Date(startTime.getTime() + talk.duration * 60 * 1000);
+
+                    const li = document.createElement('li');
+                    li.className = 'schedule-item';
+                    li.dataset.categories = talk.categories.join(',').toLowerCase();
+                    li.innerHTML = `
+                        <div class="time">${formatTime(startTime)} - ${formatTime(endTime)}</div>
+                        <div class="details">
+                            <h2 class="title">${talk.title}</h2>
+                            <div class="speakers">By: ${talk.speakers.join(', ')}</div>
+                            <div class="description">${talk.description}</div>
+                            <div class="categories">
+                                ${talk.categories.map(cat => `<span class="category">${cat}</span>`).join('')}
+                            </div>
+                        </div>
+                    `;
+                    scheduleList.appendChild(li);
+                    
+                    // Add transition time
+                    currentTime = new Date(endTime.getTime() + 10 * 60 * 1000);
+                    talksRendered++;
+                });
+            }
+
+            function filterTalks() {
+                const searchTerm = searchBox.value.toLowerCase().trim();
+                const allItems = scheduleList.getElementsByClassName('schedule-item');
+
+                for (let item of allItems) {
+                    // Ignore break items, they should always be visible if there are other talks
+                    if (item.querySelector('.break')) {
+                        continue;
+                    }
+                    
+                    const categories = item.dataset.categories || '';
+                    if (categories.includes(searchTerm)) {
+                        item.classList.remove('hidden');
+                    } else {
+                        item.classList.add('hidden');
+                    }
+                }
+            }
+            
+            searchBox.addEventListener('keyup', filterTalks);
+
+            // Initial generation of the schedule
+            generateSchedule();
+        });
+    </script>
+
+</body>
+</html>
